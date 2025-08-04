@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard de Superhéroes</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; color: #333; }
+            h1 { color: #0056b3; text-align: center; margin-bottom: 30px;}
+            .container { max-width: 900px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .hero-list { list-style: none; padding: 0; }
+            .hero-item { background: #e9ecef; border-left: 5px solid #007bff; margin-bottom: 10px; padding: 15px; border-radius: 5px; }
+            .hero-item strong { color: #0056b3; }
+            .hero-item p { margin: 5px 0; }
+            .no-heroes { text-align: center; color: #666; font-style: italic; }
+            /* --- ESTILOS SIMPLES PARA BOTONES --- */
+            .agregar-container {
+                text-align: center; /* Centra el botón de agregar */
+                margin-bottom: 20px;
+            }
+            .agregar-container button,
+            .hero-item button { /* Estilo base para todos los botones */
+                padding: 8px 15px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 0.9em;
+                margin: 5px; /* Espacio alrededor de cada botón */
+                transition: background-color 0.3s ease;
+            }
+
+            .agregar-container button {
+                background-color: #28a745; /* Verde para "Agregar" */
+                color: white;
+            }
+
+            .agregar-container button:hover {
+                background-color: #218838;
+            }
+
+            .hero-item .editar { /* Botón Editar */
+                background-color: #007bff; /* Azul */
+                color: white;
+            }
+
+            .hero-item .editar:hover {
+                background-color: #0056b3;
+            }
+
+            .hero-item button[type="submit"] { /* Botón Eliminar */
+                background-color: #dc3545; /* Rojo */
+                color: white;
+            }
+
+            .hero-item button[type="submit"]:hover {
+                background-color: #c82333;
+            }
+
+            /* Para que los botones de editar y eliminar se mantengan en línea */
+            .botones {
+                margin-top: 10px;
+                text-align: right; /* Alinea los botones a la derecha */
+            }
+
+            .botones form {
+                display: inline-block; /* Permite que el formulario se alinee con el botón */
+                margin: 0; /* Elimina márgenes extra del formulario */
+                padding: 0; /* Elimina padding extra del formulario */
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Lista de Superhéroes</h1>
+
+            <div class="agregar-container">
+                <a href="/api/add">
+                <button>Agregar nuevo superhéroe</button>
+                </a>
+            </div>
+
+            <% if (superheroes && superheroes.length > 0) { %>
+                <ul class="hero-list">
+                    <% superheroes.forEach(function(hero) { %>
+                        <li class="hero-item">
+                            <p><strong>Nombre del Superhéroe:</strong> <%= hero.nombreSuperheroe %></p>
+                            <p><strong>Nombre Real:</strong> <%= hero.nombreReal %></p>
+                            <p><strong>Edad:</strong> <%= hero.edad %></p>
+                            <p><strong>Planeta de Origen:</strong> <%= hero.planetaOrigen %></p>
+                            <p><strong>Poderes:</strong> <%= hero.poder.join(', ') %></p>
+                            <p><strong>Aliados:</strong> <%= hero.aliado.join(', ') %></p>
+                            <p><strong>Enemigos:</strong> <%= hero.enemigo.join(', ') %></p>
+                            <% if (hero.debilidad) { %>
+                            <p><strong>Debilidad:</strong> <%= hero.debilidad %></p>
+                            <% } %>
+
+                            <div class="botones">
+                            <a href="/api/edit/<%= hero._id %>">
+                                <button class="editar">Editar</button>
+                            </a>
+
+                            <form action="/api/heroes/<%= hero._id %>?_method=DELETE" method="POST"
+                            onsubmit="return confirm('¿Estás seguro de que quieres eliminar a <%= hero.nombreSuperheroe %>?');">
+                            <button type="submit">Eliminar</button>
+                            </form>
+                            </div>
+         
+                        </li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                        <p class="no-heroes">No hay superhéroes registrados aún.</p>
+                    <% } %>
+        </div>
+    </body>
+</html>
+
+
+
